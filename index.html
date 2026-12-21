@@ -3,398 +3,366 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barca Global — App Publisher</title>
-<meta name="description" content="Barca Global is an independent app publisher. We design, build, publish and own consumer apps for iPhone, including Rishi and Nest.">
-<meta property="og:title" content="Barca Global — an independent app studio">
-<meta property="og:description" content="We design, build and own consumer apps for iPhone. Rishi for love and timing. Nest for staying close to your parents.">
-<meta name="theme-color" content="#F8F7F4">
+<title>Barca Global</title>
+<meta name="description" content="Barca Global builds, publishes and owns consumer apps for iPhone, including Rishi and Nest.">
+<meta property="og:title" content="Barca Global">
+<meta property="og:description" content="We build apps for life's big questions, and keep them for good.">
+<meta name="theme-color" content="#0B0A0D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 <style>
+/* Layout: dark opening (fan of apps, numbers, how we work) -> light product cards in each app's own colour -> dark shared stack -> light close.
+   Accent = Tyrian purple, the dye Carthage's traders were famous for. */
 :root{
-  --navy:#0A1628; --navy-2:#1B2D45; --gold:#C9A961; --gold-2:#A88A45; --gold-soft:#E5D4A6;
-  --paper:#F8F7F4; --paper-2:#F1EEE7; --line:#E3DFD5; --ink:#0A1628; --muted:#5E6573;
-  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Montserrat',system-ui,sans-serif;
-  --ease:cubic-bezier(.2,.7,.2,1);
+  --night:#0B0A0D; --night-2:#16141A; --night-line:#2A2730;
+  --day:#FFFFFF; --ink:#0E0D11; --mute:#6C6875; --mute-d:#A29DAC;
+  --tyrian:#C7B5FF;
+  --display:'Funnel Display',system-ui,sans-serif; --body:'Funnel Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;color-scheme:light}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--night);color:#fff;font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--gold-2)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
-h1 em,h2 em{font-style:italic;color:var(--gold-2)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+.hl{color:var(--tyrian)}
 
-/* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
-nav.scrolled{background:rgba(248,247,244,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.22em;text-decoration:none}
-.logo span{color:var(--gold-2)}
-.nav-links{display:flex;gap:36px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
-.nav-links a{text-decoration:none;opacity:.75;transition:opacity .2s}
-.nav-links a:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
-.btn-dark{background:var(--navy);color:#fff}
-.btn-dark:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(10,22,40,.5)}
-.btn-line{border:1px solid var(--navy);color:var(--navy)}
-.btn-line:hover{background:var(--navy);color:#fff}
-.nav-links .btn{padding:11px 20px;opacity:1}
+nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .4s,color .4s}
+nav.solid{background:rgba(11,10,13,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav.light{background:rgba(255,255,255,.8);color:var(--ink)}
+.nav-in{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--tyrian);display:block}
+nav.light .logo i{background:#7A4FD6}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 20px;font-weight:600;font-size:14px;text-decoration:none;background:#fff;color:var(--night);transition:transform .3s var(--ease)}
+nav.light .pill{background:var(--ink);color:#fff}
+.pill:hover{transform:scale(1.04)}
+.pill:focus-visible,a:focus-visible{outline:2px solid var(--tyrian);outline-offset:3px}
 
-/* hero */
-.hero{padding:170px 0 110px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-220px;top:-160px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,97,.20),rgba(201,169,97,0) 65%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
-.hero h1{font-size:clamp(46px,6.4vw,88px);margin:22px 0 28px}
-.hero p.lede{font-size:18px;color:var(--muted);max-width:520px;font-weight:300}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
-.phones{position:relative;height:600px}
-.phone{position:absolute;width:268px;border-radius:44px;padding:10px;background:#0b0f18;box-shadow:0 40px 80px -30px rgba(10,22,40,.55),0 0 0 1px rgba(10,22,40,.08);transition:transform 1.2s var(--ease)}
-.phone .screen{border-radius:35px;overflow:hidden;height:560px;position:relative}
-.phone .screen img{width:100%;height:100%;object-fit:cover;object-position:top}
-.phone.p1{left:6%;top:30px;transform:rotate(-5deg)}
-.phone.p2{right:4%;top:0;transform:rotate(4deg);background:#e9e4da}
-.phones.in .p1{transform:rotate(-7deg) translateY(-6px)}
-.phones.in .p2{transform:rotate(6deg) translateY(6px)}
+.hero{padding-top:150px;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(46px,8.6vw,124px)}
+.hero h1 .hl{font-weight:300}
+.hero p{max-width:560px;margin:26px auto 0;color:var(--mute-d);font-size:clamp(16px,1.6vw,19px)}
+.fan{position:relative;height:clamp(300px,36vw,470px);margin-top:70px;perspective:1600px}
+.card{position:absolute;left:50%;top:0;width:clamp(150px,17vw,250px);aspect-ratio:3/4.1;border-radius:clamp(18px,2vw,30px);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  transform:translateX(calc(-50% + var(--x))) rotateY(var(--ry)) translateZ(var(--z)) translateY(var(--y));transition:transform 1.4s var(--ease);box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.card img{width:44%;border-radius:22%;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.card span{font-family:var(--display);font-weight:600;font-size:clamp(17px,1.8vw,26px);letter-spacing:-.03em}
+.card small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.65;font-weight:600;margin-top:-10px}
+.c-rishi{background:linear-gradient(170deg,#1C2A52,#0C1430);color:#EBD9A6}
+.c-nest{background:#F3E9DD;color:#1d1a17}
+.c-aunty{background:linear-gradient(170deg,#3A0E1A,#120509);color:#FF8A73}
+.c-paws{background:linear-gradient(170deg,#FFF3EA,#F7DCCB);color:#7A4A2E}
+.c-style{background:#D9E3CF;color:#26331F}
+.mono{background:#26331F;color:#D9E3CF;display:grid;place-items:center;font-family:var(--display);font-weight:600}
+.c-style .mono{width:44%;aspect-ratio:1;border-radius:22%;font-size:clamp(28px,3vw,44px)}
+.fan .card:nth-child(1){--x:-210%;--ry:28deg;--z:-160px;--y:40px}
+.fan .card:nth-child(2){--x:-108%;--ry:16deg;--z:-60px;--y:12px}
+.fan .card:nth-child(3){--x:0%;--ry:0deg;--z:40px;--y:0px}
+.fan .card:nth-child(4){--x:108%;--ry:-16deg;--z:-60px;--y:12px}
+.fan .card:nth-child(5){--x:210%;--ry:-28deg;--z:-160px;--y:40px}
+.fan.rest .card{--x:0%;--ry:0deg;--z:0px;--y:60px}
 
-/* nest mock (rebuilt from the app's Today screen) */
-.nm{background:#F7F3EE;height:100%;padding:26px 18px;font-family:var(--sans);color:#1d1a17}
+.nums{padding-block:150px 40px;display:grid;gap:90px;text-align:center}
+.num b{display:block;font-family:var(--display);font-weight:300;font-size:clamp(72px,13vw,180px);line-height:.9;letter-spacing:-.05em}
+.num b em{font-style:normal;color:var(--tyrian)}
+.num span{display:block;margin-top:14px;font-size:clamp(17px,1.8vw,22px);color:var(--mute-d)}
+
+.how{padding-block:150px 170px}
+.how p{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,54px);line-height:1.12;letter-spacing:-.03em;max-width:1100px;margin-bottom:.9em}
+.how .w{opacity:.18;transition:opacity .5s,filter .5s;filter:blur(1.5px)}
+.how .w.on{opacity:1;filter:none}
+
+.products{background:var(--day);color:var(--ink);padding-block:140px 120px}
+.sec-title{text-align:center;font-size:clamp(46px,7vw,96px);margin-bottom:70px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.prod{border-radius:34px;padding:38px 38px 0;overflow:hidden;display:flex;flex-direction:column;min-height:720px;transition:transform .6s var(--ease)}
+.prod:hover{transform:translateY(-6px)}
+.prod-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:52px;height:52px;border-radius:13px}
+.brand b{font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:-.035em}
+.tag{font-size:13px;font-weight:600;border-radius:99px;padding:9px 15px;text-decoration:none;white-space:nowrap}
+.meta{margin-top:26px;font-size:14.5px}
+.meta strong{display:block;font-weight:600;font-size:17px;margin-bottom:10px}
+.meta ul{list-style:none;display:grid;gap:6px}
+.meta li{display:flex;gap:10px;opacity:.8}
+.meta li::before{content:"";flex:none;width:6px;height:6px;border:1.5px solid currentColor;border-radius:50%;margin-top:7px}
+.shot{margin-top:auto;padding-top:36px;display:flex;justify-content:center}
+.phone{width:min(300px,78%);border-radius:40px 40px 0 0;padding:10px 10px 0;background:#0b0f18;box-shadow:0 -10px 60px -20px rgba(0,0,0,.45)}
+.phone .scr{border-radius:31px 31px 0 0;overflow:hidden;height:380px}
+.phone .scr img{width:100%;object-fit:cover;object-position:top}
+.p-rishi{background:#0F1B3D;color:#F1E7CF}.p-rishi .tag{background:rgba(255,255,255,.1)}
+.p-nest{background:#FBE6D6;color:#3A1E10}.p-nest .tag{background:rgba(58,30,16,.08)}
+.p-nest .phone{background:#e9e1d6}
+.nm{background:#F7F3EE;height:100%;padding:24px 18px;color:#1d1a17;text-align:left}
 .nm-top{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px}
 .nm-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#FF6A3D,#FFA23A)}
-.nm-eb{margin-top:22px;font-size:9px;letter-spacing:.16em;font-weight:700;color:#F05A3A}
-.nm-h{font-size:23px;font-weight:700;line-height:1.1;margin-top:6px;letter-spacing:-.02em}
-.nm-card{margin-top:16px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 24px -14px rgba(0,0,0,.25)}
+.nm-eb{margin-top:20px;font-size:9px;letter-spacing:.16em;font-weight:700;color:#F05A3A}
+.nm-h{font-size:24px;font-weight:700;line-height:1.1;margin-top:6px;letter-spacing:-.02em}
+.nm-card{margin-top:14px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 24px -14px rgba(0,0,0,.25)}
 .nm-row{display:flex;gap:12px;align-items:center}
-.nm-ring{width:58px;height:58px;border-radius:50%;background:conic-gradient(#3DBE84 0 80%,#EEE8E0 80% 100%);display:grid;place-items:center;flex:none}
-.nm-ring b{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#2EA56F;font-size:17px}
+.nm-ring{width:56px;height:56px;border-radius:50%;background:conic-gradient(#3DBE84 0 80%,#EEE8E0 80% 100%);display:grid;place-items:center;flex:none}
+.nm-ring b{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#2EA56F;font-size:17px}
 .nm-k{font-size:8px;letter-spacing:.14em;color:#9b948b;font-weight:700}
 .nm-v{color:#2EA56F;font-weight:700;font-size:14px}
 .nm-s{font-size:10px;color:#7d766d}
-.nm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.nm-chips span{font-size:9.5px;background:#F1ECE5;border-radius:99px;padding:5px 9px;font-weight:600;color:#5e5750}
-.nm-quote{margin-top:14px;background:#FFF1EC;border-radius:16px;padding:14px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.25}
-.nm-quote small{display:block;font-family:var(--sans);font-style:normal;font-size:9.5px;color:#8a837a;margin-top:6px;font-weight:600}
-.nm-btns{display:flex;gap:8px;margin-top:14px}
+.nm-quote{margin-top:12px;background:#FFF1EC;border-radius:16px;padding:13px;font-size:14px;font-style:italic;line-height:1.3}
+.nm-quote small{display:block;font-style:normal;font-size:9.5px;color:#8a837a;margin-top:6px;font-weight:600}
+.nm-btns{display:flex;gap:8px;margin-top:12px}
 .nm-btns span{flex:1;text-align:center;border-radius:99px;padding:10px 0;font-size:11px;font-weight:700}
 .nm-btns .a{background:linear-gradient(90deg,#FF6A3D,#FFA23A);color:#fff}
 .nm-btns .b{background:#fff;border:1px solid #ece6de}
-
-.nm-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FF6A3D,#FFA23A);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
-.nm-li{margin-top:8px;padding:12px 14px;display:grid;gap:3px;border-radius:14px}
-.nm-li b{font-size:11.5px}.nm-li span{font-size:10.5px;color:#6f685f}.nm-li i{color:#aaa39a;font-style:normal}
-.nm-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.nm-stats div{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px -16px rgba(0,0,0,.25)}
-.nm-stats b{display:block;font-size:20px}.nm-stats span{font-size:9.5px;font-weight:600;color:#6f685f}
-/* sections */
-section{padding:120px 0}
-.sec-head{max-width:680px;margin-bottom:70px}
-.sec-head h2{font-size:clamp(38px,4.6vw,60px);margin-top:18px}
-.sec-head p{color:var(--muted);font-size:17px;margin-top:20px;font-weight:300}
-.rule{height:1px;background:var(--line);border:0}
-
-/* app rows */
-.apps{background:var(--paper)}
-.app{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;margin-bottom:36px;border:1px solid var(--line);background:#fff}
-.app-copy{padding:64px 60px;display:flex;flex-direction:column;justify-content:center}
-.app-id{display:flex;align-items:center;gap:16px;margin-bottom:28px}
-.app-id img{width:64px;height:64px;border-radius:15px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
-.app-id .nm2{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1}
-.app-id .cat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:500}
-.app h3{font-size:clamp(30px,3.2vw,42px);margin-bottom:18px}
-.app p{color:var(--muted);font-weight:300;font-size:16px}
-.feats{list-style:none;margin:28px 0 36px;display:grid;gap:14px}
-.feats li{display:flex;gap:14px;font-size:14.5px;line-height:1.55}
-.feats li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;transform:rotate(45deg);background:var(--gold)}
-.app-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.store{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:12px;padding:9px 18px 9px 14px;text-decoration:none;transition:transform .25s var(--ease)}
+.store{display:inline-flex;align-items:center;gap:9px;background:#000;color:#fff;border-radius:12px;padding:8px 16px 8px 12px;text-decoration:none;margin-top:22px;transition:transform .3s var(--ease)}
 .store:hover{transform:translateY(-2px)}
-.store svg{width:24px;height:24px;fill:#fff}
-.store small{display:block;font-size:9.5px;letter-spacing:.02em;line-height:1.1}
-.store b{display:block;font-size:17px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
-.site-link{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.75}
-.site-link:hover{opacity:1}
-.app-visual{position:relative;display:grid;place-items:center;padding:60px 30px;min-height:620px;overflow:hidden}
-.app-visual .phone{position:relative;left:auto;right:auto;top:auto;transform:none}
-.rishi .app-visual{background:radial-gradient(120% 80% at 70% 10%,#24365a 0%,#0e1a30 55%,#0A1628 100%)}
-.rishi .app-visual::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 70% 18%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 35% 80%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 12% 65%,#fff4 50%,transparent 51%);pointer-events:none}
-.nest .app-visual{background:linear-gradient(160deg,#FBEFE6,#F3E7DA 60%,#EDE2D2)}
-.nest .app-visual .phone{background:#e9e4da}
-.app.flip .app-copy{order:2}
+.store svg{width:22px;height:22px;fill:currentColor}
+.store small{display:block;font-size:9.5px;line-height:1.1}
+.store b{display:block;font-size:16px;font-weight:600;line-height:1.1}
+.p-rishi .store{background:#fff;color:#000}
 
-/* studio pipeline */
-.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.pipe-card{padding:38px 34px 42px;border-radius:22px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.pipe-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(10,22,40,.35)}
-.pipe-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft))}
-.pipe-card .tag{display:inline-block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold-2);border:1px solid var(--gold-soft);border-radius:99px;padding:5px 12px}
-.pipe-card h3{font-size:30px;margin:22px 0 12px}
-.pipe-card p{color:var(--muted);font-size:15px;font-weight:300}
-@media (max-width:980px){.pipe{grid-template-columns:1fr}}
+.dev-head{margin:110px 0 34px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.dev-head h3{font-size:clamp(32px,4vw,52px)}
+.dev-head p{color:var(--mute);max-width:420px;font-size:16px}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dev{border-radius:28px;padding:30px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;transition:transform .6s var(--ease)}
+.dev:hover{transform:translateY(-5px)}
+.dev img,.dev .mono{width:64px;height:64px;border-radius:15px;font-size:26px}
+.dev b{display:block;font-family:var(--display);font-weight:600;font-size:28px;letter-spacing:-.03em;margin-bottom:8px}
+.dev p{font-size:15px;opacity:.8;line-height:1.5}
+.dev .soon{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.d-aunty{background:#2A0B13;color:#FFD9D0}
+.d-paws{background:#FBE9DE;color:#5C3620}
+.d-style{background:#DDE6D3;color:#26331F}
 
-/* approach */
-.approach{background:var(--paper-2)}
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.pillar{padding:40px 34px;background:var(--paper);border-radius:22px;border:1px solid var(--line)}
-.pillar .n{font-family:var(--serif);font-size:44px;color:var(--gold);line-height:1;font-style:italic}
-.pillar h3{font-size:27px;margin:22px 0 12px}
-.pillar p{color:var(--muted);font-size:15px;font-weight:300}
+.stack{padding-block:150px}
+.stack .sec-title{margin-bottom:24px}
+.stack .lede{text-align:center;color:var(--mute-d);max-width:620px;margin:0 auto 70px;font-size:18px}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.s{background:var(--night-2);border:1px solid var(--night-line);border-radius:28px;padding:40px;text-align:center}
+.s h4{font-size:36px;font-weight:400;margin-bottom:8px}
+.s .what{font-weight:600;font-size:16px;margin-bottom:14px}
+.s p{color:var(--mute-d);font-size:15px;max-width:440px;margin:0 auto}
+.s .used{margin-top:22px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.s .used span{font-size:12px;font-weight:600;border:1px solid var(--night-line);border-radius:99px;padding:6px 12px;color:var(--mute-d)}
 
-/* company */
-.company-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:start}
-.company blockquote{font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.25;font-style:italic;margin-top:18px}
-.company .body{color:var(--muted);font-weight:300;font-size:16.5px;margin-top:28px;max-width:600px}
-.facts{border-top:1px solid var(--line)}
-.facts div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
-.facts dt{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding-top:3px}
-.facts dd{text-align:right;font-weight:500}
+.close{background:var(--day);color:var(--ink);padding-block:140px 60px;text-align:center}
+.close h2{font-size:clamp(42px,7vw,96px);max-width:1000px;margin:0 auto}
+.close p{color:var(--mute);max-width:560px;margin:26px auto 40px;font-size:18px}
+.close .pill{background:var(--ink);color:#fff;font-size:15px;padding:15px 26px}
+footer{border-top:1px solid #E6E4EA;margin-top:120px;padding-top:36px;display:grid;grid-template-columns:1fr auto;gap:30px;text-align:left;font-size:13px;color:var(--mute)}
+footer b{display:block;color:var(--ink);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+footer a{text-decoration:none}
+.foot-cols{display:flex;gap:60px;flex-wrap:wrap}
+.legal{grid-column:1/-1;font-size:12px;padding-top:24px;border-top:1px solid #E6E4EA}
 
-/* contact */
-.contact{background:var(--navy);color:#fff;text-align:center;border-radius:32px;margin:0 28px 28px;padding:110px 28px}
-.contact .eyebrow{color:var(--gold)}
-.contact h2{font-size:clamp(38px,5vw,64px);margin:20px auto 22px;max-width:780px}
-.contact h2 em{color:var(--gold-soft)}
-.contact p{color:#b9c0cc;max-width:560px;margin:0 auto 40px;font-weight:300}
-.contact .btn{background:var(--gold);color:var(--navy)}
-.contact .btn:hover{background:var(--gold-soft);transform:translateY(-2px)}
-footer{padding:36px 0 46px;font-size:12px;color:var(--muted)}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.phone{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv,.how .w{opacity:1;transform:none;filter:none;transition:none}.card{transition:none}html{scroll-behavior:auto}}
 
-/* responsive */
-@media (max-width:980px){
-  .hero-grid,.app,.company-grid{grid-template-columns:1fr}
-  .app.flip .app-copy{order:0}
-  .pillars{grid-template-columns:1fr}
-  .phones{height:540px;max-width:520px;margin:0 auto;width:100%}
-  .app-visual{min-height:0}
-  .company-grid{gap:50px}
+@media (max-width:900px){
+  .pgrid,.sgrid,.dgrid{grid-template-columns:1fr}
+  .prod{min-height:0}
+  .fan .card:nth-child(1),.fan .card:nth-child(5){display:none}
+  .fan .card:nth-child(2){--x:-92%}.fan .card:nth-child(4){--x:92%}
+  .fan.rest .card{--x:0%}
+  footer{grid-template-columns:1fr}
 }
-@media (max-width:720px){
-  .wrap{padding:0 16px}
-  .nav-links a:not(.btn){display:none}
-  .hero{padding:130px 0 70px}
-  section{padding:80px 0}
-  .sec-head{margin-bottom:44px}
-  .app-copy{padding:40px 24px}
-  .app-visual{padding:44px 16px}
-  .phone{width:230px;border-radius:38px}
-  .phone .screen{height:480px;border-radius:30px}
-  .phones{height:480px}
-  .phone.p1{left:0}
-  .phone.p2{right:0}
-  .contact{margin:0 12px 12px;padding:80px 20px;border-radius:24px}
-  .facts div{flex-direction:column;gap:4px}.facts dd{text-align:left}
+@media (max-width:560px){
+  .hero{padding-top:120px}
+  .fan{height:290px;margin-top:50px}
+  .card{width:150px}
+  .nums{padding-block:100px 20px;gap:60px}
+  .how,.stack{padding-block:100px}
+  .products,.close{padding-top:100px}
+  .prod{padding:26px 22px 0;border-radius:26px}
+  .brand b{font-size:28px}
+  .phone .scr{height:330px}
+  .dev-head{margin-top:80px}
+  .s{padding:30px 22px}
+  .foot-cols{gap:30px}
 }
-@media (max-width:400px){.phone.p2{display:none}.phone.p1{left:50%;margin-left:-115px}}
 </style>
 </head>
 <body>
 
 <nav id="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#top">BARCA <span>GLOBAL</span></a>
-    <div class="nav-links">
-      <a href="#apps">Apps</a>
-      <a href="#studio">In development</a>
-      <a href="#approach">Approach</a>
-      <a href="#company">Company</a>
-      <a class="btn btn-dark" href="#contact">Contact</a>
-    </div>
+    <a class="logo" href="#top"><i></i>Barca Global</a>
+    <a class="pill" href="#apps">Our apps</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="rv">
-      <div class="eyebrow">An independent app publisher</div>
-      <h1>Small apps for the <em>biggest parts</em> of life.</h1>
-      <p class="lede">Barca Global designs, builds, publishes and owns consumer apps for iPhone. Each one does a single job deeply: helping you understand your timing in love and life, or staying close to the parents who raised you.</p>
-      <div class="hero-cta">
-        <a class="btn btn-dark" href="#apps">See our apps</a>
-        <a class="btn btn-line" href="#contact">Partner with us</a>
-      </div>
-    </div>
-    <div class="phones rv" id="phones" aria-hidden="true">
-      <div class="phone p1"><div class="screen"><img src="img/rishi-today.jpg" alt=""></div></div>
-      <div class="phone p2"><div class="screen">
-        <div class="nm">
-          <div class="nm-top"><i class="nm-dot"></i>nest</div>
-          <div class="nm-eb">TODAY, FROM AMMA</div>
-          <div class="nm-h">Amma had a good day.</div>
-          <div class="nm-card">
-            <div class="nm-row">
-              <div class="nm-ring"><b>8</b></div>
-              <div><div class="nm-k">HOW SHE IS RIGHT NOW</div><div class="nm-v">Very upbeat today</div><div class="nm-s">Read from her own words today</div></div>
-            </div>
-            <div class="nm-chips"><span>Morning ✓ Evening ✓</span><span>Played your notes ✓</span></div>
-          </div>
-          <div class="nm-quote">“We laughed for an hour. A really good day.”<small>From her voice journal, 9:05 PM</small></div>
-          <div class="nm-btns"><span class="a">Send her a note</span><span class="b">Ring Amma</span></div>
-        </div>
-      </div></div>
-    </div>
+  <div class="wrap">
+    <h1 class="rv">We build apps for <span class="hl">life's big questions</span></h1>
+    <p class="rv">Barca Global builds, publishes and owns consumer apps for iPhone. Love, family, fate, the people you care about: we take the personal problems seriously.</p>
+  </div>
+  <div class="fan rest" id="fan" aria-hidden="true">
+    <div class="card c-aunty"><img src="img/aunty-icon.png" alt=""><span>Aunty Agony</span><small>Coming soon</small></div>
+    <div class="card c-nest"><img src="img/nest-icon.png" alt=""><span>Nest</span><small>App Store</small></div>
+    <div class="card c-rishi"><img src="img/rishi-icon.png" alt=""><span>Rishi</span><small>App Store</small></div>
+    <div class="card c-paws"><img src="img/starpaws-icon.png" alt=""><span>Star Paws</span><small>Coming soon</small></div>
+    <div class="card c-style"><div class="mono">S</div><span>Stylist</span><small>Coming soon</small></div>
   </div>
 </header>
 
-<section class="apps" id="apps">
+<section class="wrap nums">
+  <div class="num rv"><b><em>2</em> apps</b><span>live on the App Store</span></div>
+  <div class="num rv"><b><em>3</em> more</b><span>in the studio now</span></div>
+  <div class="num rv"><b><em>0</em> sold</b><span>We keep every app we make</span></div>
+</section>
+
+<section class="wrap how" id="how">
+  <p data-words>We start from one human worry and build the app that <span class="hl">answers it properly.</span></p>
+  <p data-words>Every app runs on one shared stack: <span class="hl">the same engines, payments and AI,</span> so a small team can ship like a big one.</p>
+  <p data-words>And we never build to flip. Barca Global is <span class="hl">the forever home</span> for everything we make.</p>
+</section>
+
+<section class="products" id="apps">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Our apps</div>
-      <h2>Two apps. <em>Two of life's oldest worries.</em></h2>
-      <p>When will it happen for me? And is my mother okay today? We build for questions people have always carried, with the craft they deserve.</p>
-    </div>
-
-    <article class="app rishi rv">
-      <div class="app-copy">
-        <div class="app-id">
-          <img src="img/rishi-icon.png" alt="Rishi app icon" width="64" height="64">
-          <div><div class="nm2">Rishi</div><div class="cat">Vedic astrology · iPhone</div></div>
+    <h2 class="sec-title rv">Our apps</h2>
+    <div class="pgrid">
+      <article class="prod p-rishi rv">
+        <div class="prod-top">
+          <div class="brand"><img src="img/rishi-icon.png" alt="Rishi icon"><b>Rishi</b></div>
+          <a class="tag" href="https://rishiapp.com" target="_blank" rel="noopener">rishiapp.com ↗</a>
         </div>
-        <h3>The personal astrologer, in your pocket.</h3>
-        <p>Rishi reads your real Vedic birth chart and tells you, in plain English, what's coming in love, work and timing. Not vague horoscopes for everyone born in March. Dated windows, written for you.</p>
-        <ul class="feats">
-          <li>Your chart calculated precisely from your birth date, time and place</li>
-          <li>Clear daily guidance with specific dates, not jargon</li>
-          <li>Ask anything and get an answer grounded in your own chart</li>
-          <li>Deep reports on love, career and the year ahead</li>
-        </ul>
-        <div class="app-cta">
+        <div class="meta">
+          <strong>Vedic astrology, in plain English</strong>
+          <ul>
+            <li>Your real birth chart, calculated precisely and checked against published almanacs</li>
+            <li>Daily guidance with actual dates, never Sanskrit jargon</li>
+            <li>Ask it anything, plus deep reports on love, career and the year ahead</li>
+          </ul>
           <a class="store" data-store="rishi" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-          <a class="site-link" href="https://rishiapp.com" target="_blank" rel="noopener">rishiapp.com ↗</a>
         </div>
-      </div>
-      <div class="app-visual">
-        <div class="phone"><div class="screen"><img src="img/rishi-today.jpg" alt="Rishi's Today screen showing a dated piece of guidance under a crescent moon" loading="lazy"></div></div>
-      </div>
-    </article>
+        <div class="shot"><div class="phone"><div class="scr"><img src="img/rishi-today.jpg" alt="Rishi's Today screen: a dated piece of guidance under a crescent moon"></div></div></div>
+      </article>
 
-    <article class="app nest flip rv">
-      <div class="app-copy">
-        <div class="app-id">
-          <img src="img/nest-icon.png" alt="Nest app icon" width="64" height="64">
-          <div><div class="nm2">Nest</div><div class="cat">Family care · iPhone</div></div>
+      <article class="prod p-nest rv">
+        <div class="prod-top">
+          <div class="brand"><img src="img/nest-icon.png" alt="Nest icon"><b>Nest</b></div>
+          <span class="tag">Family care</span>
         </div>
-        <h3>Know your parents are okay, every single day.</h3>
-        <p>Nest gives an ageing parent a warm daily check-in from their family, and gives the family a calm daily read on how they're really doing. For everyone who lives far from home and worries quietly.</p>
-        <ul class="feats">
-          <li>Daily check-ins from the family, in voice notes and video messages</li>
-          <li>Medicine reminders the family sets up for them</li>
-          <li>A voice journal: a parent just talks, Nest keeps the day</li>
-          <li>A daily digest for the children that flags when it's time to call</li>
-        </ul>
-        <div class="app-cta">
+        <div class="meta">
+          <strong>Know your parents are okay, every day</strong>
+          <ul>
+            <li>Warm daily check-ins from the family, in voice notes and video</li>
+            <li>Medicine reminders and a voice journal: a parent just talks</li>
+            <li>A daily digest for the children that flags when it's time to call</li>
+          </ul>
           <a class="store" data-store="nest" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
         </div>
-      </div>
-      <div class="app-visual">
-        <div class="phone" role="img" aria-label="Nest's parent profile showing medicines, a to-do list and monthly stats"><div class="screen">
+        <div class="shot"><div class="phone" role="img" aria-label="Nest's Today screen for a parent"><div class="scr">
           <div class="nm">
             <div class="nm-top"><i class="nm-dot"></i>nest</div>
-            <div class="nm-row" style="margin-top:20px"><div class="nm-av">A</div><div><div class="nm-h" style="margin:0">Amma</div><div class="nm-s" style="color:#2EA56F;font-weight:700">● Present today since 8:40 am</div></div></div>
-            <div class="nm-k" style="margin-top:20px">HER MEDICINES</div>
-            <div class="nm-card nm-li"><b>Morning · after breakfast</b><span>Amlodipine 5mg · Metformin 500mg</span></div>
-            <div class="nm-card nm-li"><b>Evening · 6:00 pm</b><span>Metformin 500mg · Calcium + D3</span></div>
-            <div class="nm-k" style="margin-top:18px">ON HER LIST</div>
-            <div class="nm-card nm-li"><span>○ Pay the electricity bill · <i>tomorrow</i></span><span>○ Dr. Rao · <i>Thursday 10:00 am</i></span><span><em style="color:#2EA56F;font-style:normal">✓</em> Collect the saree · <i>done</i></span></div>
-            <div class="nm-stats"><div><b style="color:#2EA56F">96%</b><span>Meds taken</span></div><div><b style="color:#F05A3A">23</b><span>Journal entries</span></div></div>
+            <div class="nm-eb">TODAY, FROM AMMA</div>
+            <div class="nm-h">Amma had a good day.</div>
+            <div class="nm-card"><div class="nm-row"><div class="nm-ring"><b>8</b></div><div><div class="nm-k">HOW SHE IS RIGHT NOW</div><div class="nm-v">Very upbeat today</div><div class="nm-s">Read from her own words today</div></div></div></div>
+            <div class="nm-quote">“We laughed for an hour. A really good day.”<small>From her voice journal, 9:05 PM</small></div>
+            <div class="nm-btns"><span class="a">Send her a note</span><span class="b">Ring Amma</span></div>
           </div>
-        </div></div>
+        </div></div></div>
+      </article>
+    </div>
+
+    <div class="dev-head rv">
+      <h3>In the studio</h3>
+      <p>Three more apps in development, built on the same stack as Rishi and Nest.</p>
+    </div>
+    <div class="dgrid">
+      <div class="dev d-aunty rv"><img src="img/aunty-icon.png" alt="Aunty Agony icon"><div><b>Aunty Agony</b><p>Tarot with a sharp tongue. It roasts you a little, then tells you what you needed to hear.</p></div><span class="soon">In development</span></div>
+      <div class="dev d-paws rv"><img src="img/starpaws-icon.png" alt="Star Paws icon"><div><b>Star Paws</b><p>Astrology for your pet. Your dog or cat's real chart, their personality, and how you two fit.</p></div><span class="soon">In development</span></div>
+      <div class="dev d-style rv"><div class="mono">S</div><div><b>A personal stylist</b><p>Complete outfits from the clothes already in your wardrobe, for whatever's on your calendar.</p></div><span class="soon">In development</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stack" id="stack">
+  <div class="wrap">
+    <h2 class="sec-title rv">One stack, every app</h2>
+    <p class="lede rv">We build the hard parts once and share them across the portfolio. A new app starts with most of the engineering already done.</p>
+    <div class="sgrid">
+      <div class="s rv"><h4>Sky engine</h4><div class="what">Astronomical calculation</div><p>Planet positions, birth charts and timing cycles, computed precisely and tested against published almanacs.</p><div class="used"><span>Rishi</span><span>Star Paws</span></div></div>
+      <div class="s rv"><h4>Voice</h4><div class="what">AI writing, tuned per app</div><p>Each app speaks in its own calibrated voice: direct and warm for Rishi, sharp and funny for Aunty Agony, gentle for Nest.</p><div class="used"><span>Rishi</span><span>Nest</span><span>Aunty Agony</span></div></div>
+      <div class="s rv"><h4>Memory</h4><div class="what">Personal context that lasts</div><p>Apps remember the people, places and preferences that matter to each user, so every conversation picks up where the last one ended.</p><div class="used"><span>Nest</span><span>Rishi</span></div></div>
+      <div class="s rv"><h4>Payments</h4><div class="what">Subscriptions and reporting</div><p>Every app has its own payments account, with revenue, renewals and failed payments rolled into one company view.</p><div class="used"><span>All apps</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Building something people care about?</h2>
+    <p class="rv">We partner with founders whose apps deserve a long-term home, and with anyone who wants to help ours reach more people.</p>
+    <a class="pill rv" id="contact-btn" href="#">Get in touch</a>
+    <footer>
+      <div><b>Barca Global LLC</b>30 N Gould St, Ste R<br>Sheridan, WY 82801, USA</div>
+      <div class="foot-cols">
+        <div><b>Apps</b>Rishi<br>Nest</div>
+        <div><b>Company</b><a href="#how">How we work</a><br><a href="#stack">Our stack</a></div>
       </div>
-    </article>
+      <div class="legal">© <span id="yr">2026</span> Barca Global LLC. Named for Hannibal Barca, who crossed the Alps when everyone said it couldn't be done.</div>
+    </footer>
   </div>
 </section>
-
-<section class="studio" id="studio">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">In development</div>
-      <h2>What we're <em>building next.</em></h2>
-      <p>The same rule applies to everything in the studio: one real problem, solved with more care than anyone else bothers to give it.</p>
-    </div>
-    <div class="pipe">
-      <div class="pipe-card rv"><div class="tag">In development</div><h3>Aunty Agony</h3><p>Tarot with a sharp tongue. Readings that roast you a little, then tell you the truth you needed.</p></div>
-      <div class="pipe-card rv"><div class="tag">In development</div><h3>Star Paws</h3><p>Astrology for your pet. Discover your dog or cat's sign, personality and how you two fit together.</p></div>
-      <div class="pipe-card rv"><div class="tag">In development</div><h3>A personal stylist</h3><p>Complete outfits built from the clothes already in your wardrobe, for every occasion on your calendar.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="approach" id="approach">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">How we build</div>
-      <h2>Fewer apps. <em>Made properly.</em></h2>
-    </div>
-    <div class="pillars">
-      <div class="pillar rv"><div class="n">i.</div><h3>One job, done deeply</h3><p>Every app starts from one real human problem. If it can't be said in a sentence, we don't build it.</p></div>
-      <div class="pillar rv"><div class="n">ii.</div><h3>Built for iPhone first</h3><p>Native, fast and considered down to the last animation. We hold our work to the standard of the platform it lives on.</p></div>
-      <div class="pillar rv"><div class="n">iii.</div><h3>Owned for the long run</h3><p>We don't build to flip. Barca Global owns and operates every app it makes, and keeps improving it for the people who use it.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="company" id="company">
-  <div class="wrap company-grid">
-    <div class="rv">
-      <div class="eyebrow">The company</div>
-      <blockquote>Named for Hannibal Barca, who crossed the Alps when everyone said it couldn't be done.</blockquote>
-      <p class="body">Barca Global is the holding company behind a growing family of consumer apps. We take on the products others call too personal, too niche or too hard, and build them with care. Rishi and Nest are live. Three more are in development.</p>
-    </div>
-    <dl class="facts rv">
-      <div><dt>Entity</dt><dd>Barca Global LLC</dd></div>
-      <div><dt>What we do</dt><dd>Design, build &amp; publish iPhone apps</dd></div>
-      <div><dt>Portfolio</dt><dd>Rishi · Nest · 3 in development</dd></div>
-      <div><dt>Registered</dt><dd>Sheridan, Wyoming, USA</dd></div>
-    </dl>
-  </div>
-</section>
-
-<div class="contact rv" id="contact">
-  <div class="eyebrow">Work with us</div>
-  <h2>Partners, press and <em>people who build.</em></h2>
-  <p>If you have an app idea that deserves a publisher, want to partner on distribution, or want to write about our apps, we'd love to hear from you.</p>
-  <a class="btn" id="contact-btn" href="#">Get in touch</a>
-</div>
-
-<footer>
-  <div class="wrap foot">
-    <span>© <span id="yr">2026</span> Barca Global LLC. All rights reserved.</span>
-    <span>30 N Gould St, Ste R, Sheridan, WY 82801, USA</span>
-  </div>
-</footer>
 
 <script>
 /* ---- fill these in: App Store links + contact email ---- */
 var CONFIG = {
-  appStore: { rishi: "", nest: "" },          // e.g. "https://apps.apple.com/app/id1234567890"
+  appStore: { rishi: "", nest: "" },        // e.g. "https://apps.apple.com/app/id1234567890"
   fallback: { rishi: "https://rishiapp.com", nest: "" },
-  email: ""                                   // e.g. "hello@barcaglobal.com"
+  email: ""                                 // e.g. "partners@barcaglobal.com"
 };
 (function(){
   document.querySelectorAll('[data-store]').forEach(function(a){
     var k=a.getAttribute('data-store'), url=CONFIG.appStore[k]||CONFIG.fallback[k];
-    if(url){a.href=url;a.target="_blank";a.rel="noopener";}
-    else{a.removeAttribute('href');a.style.cursor='default';a.setAttribute('aria-disabled','true');}
+    if(url){a.href=url;a.target='_blank';a.rel='noopener';}else{a.style.display='none';}
   });
   var c=document.getElementById('contact-btn');
-  if(CONFIG.email){c.href='mailto:'+CONFIG.email;}else{c.href='https://www.linkedin.com/company/barca-global';c.style.display='none';}
+  if(CONFIG.email){c.href='mailto:'+CONFIG.email;}else{c.style.display='none';}
   document.getElementById('yr').textContent=new Date().getFullYear();
-  var nav=document.getElementById('nav');
-  var onS=function(){nav.classList.toggle('scrolled',window.scrollY>10)};onS();
-  window.addEventListener('scroll',onS,{passive:true});
-  var els=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
-    els.forEach(function(el){io.observe(el)});
-  } else els.forEach(function(el){el.classList.add('in')});
-  setTimeout(function(){var p=document.getElementById('phones');p&&p.classList.add('in')},400);
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fan=document.getElementById('fan');
+  setTimeout(function(){fan.classList.remove('rest')},reduce?0:250);
+
+  var nav=document.getElementById('nav'), lights=document.querySelectorAll('.products,.close');
+  function onScroll(){
+    nav.classList.toggle('solid',scrollY>40);
+    var light=false;
+    lights.forEach(function(s){var r=s.getBoundingClientRect(); if(r.top<72&&r.bottom>72) light=true;});
+    nav.classList.toggle('light',light);
+  }
+  onScroll(); addEventListener('scroll',onScroll,{passive:true});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ if(reduce) el.classList.add('in'); else io.observe(el); });
+
+  var words=[];
+  document.querySelectorAll('[data-words]').forEach(function(p){
+    (function walk(node){
+      Array.from(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(t){
+            if(!t) return;
+            if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(t));return;}
+            var s=document.createElement('span'); s.className='w'; s.textContent=t; frag.appendChild(s); words.push(s);
+          });
+          n.parentNode.replaceChild(frag,n);
+        } else if(n.nodeType===1) walk(n);
+      });
+    })(p);
+  });
+  function lightWords(){
+    var line=innerHeight*0.75;
+    words.forEach(function(w){ w.classList.toggle('on', reduce || w.getBoundingClientRect().top<line); });
+  }
+  lightWords(); addEventListener('scroll',lightWords,{passive:true});
 })();
 </script>
 </body>

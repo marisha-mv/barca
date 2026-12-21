@@ -1,988 +1,401 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barca Global - Strategic Partners in International Scale</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --color-primary: #0A1628;
-            --color-secondary: #1B2D45;
-            --color-accent: #C9A961;
-            --color-accent-light: #E5D4A6;
-            --color-white: #FFFFFF;
-            --color-off-white: #F8F7F4;
-            --color-gray-light: #E8E6E1;
-            --color-gray: #8A8A8A;
-            --font-serif: 'Cormorant Garamond', serif;
-            --font-sans: 'Montserrat', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            color: var(--color-primary);
-            background: var(--color-off-white);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Navigation */
-        .nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(10, 22, 40, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(201, 169, 97, 0.2);
-        }
-
-        .logo {
-            font-family: var(--font-serif);
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--color-white);
-            letter-spacing: 0.05em;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 3rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--color-white);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 400;
-            letter-spacing: 0.05em;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--color-accent);
-        }
-
-        .cta-nav {
-            background: var(--color-accent);
-            color: var(--color-primary);
-            padding: 0.7rem 1.8rem;
-            border-radius: 2px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .cta-nav:hover {
-            background: var(--color-accent-light);
-            transform: translateY(-2px);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-            padding: 8rem 5% 4rem;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(201, 169, 97, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(201, 169, 97, 0.08) 0%, transparent 50%);
-            animation: gradientShift 20s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.8; }
-        }
-
-        .hero-content {
-            max-width: 1200px;
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-subtitle {
-            font-size: 0.9rem;
-            letter-spacing: 0.25em;
-            color: var(--color-accent);
-            font-weight: 500;
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-            animation: fadeInUp 1s ease 0.2s both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero-title {
-            font-family: var(--font-serif);
-            font-size: 5rem;
-            font-weight: 400;
-            color: var(--color-white);
-            line-height: 1.2;
-            margin-bottom: 2rem;
-            animation: fadeInUp 1s ease 0.4s both;
-        }
-
-        .hero-title strong {
-            font-weight: 600;
-            color: var(--color-accent);
-        }
-
-        .hero-description {
-            font-size: 1.25rem;
-            color: rgba(255, 255, 255, 0.85);
-            max-width: 800px;
-            margin: 0 auto 3rem;
-            line-height: 1.8;
-            animation: fadeInUp 1s ease 0.6s both;
-        }
-
-        .hero-cta {
-            display: inline-flex;
-            gap: 2rem;
-            animation: fadeInUp 1s ease 0.8s both;
-        }
-
-        .btn {
-            padding: 1.2rem 3rem;
-            font-size: 1rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            border: none;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: var(--color-accent);
-            color: var(--color-primary);
-        }
-
-        .btn-primary:hover {
-            background: var(--color-accent-light);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--color-white);
-            border: 2px solid var(--color-accent);
-        }
-
-        .btn-secondary:hover {
-            background: var(--color-accent);
-            color: var(--color-primary);
-        }
-
-        /* Section Styling */
-        .section {
-            padding: 8rem 5%;
-            position: relative;
-        }
-
-        .section-dark {
-            background: var(--color-primary);
-            color: var(--color-white);
-        }
-
-        .section-light {
-            background: var(--color-off-white);
-        }
-
-        .section-accent {
-            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
-            color: var(--color-primary);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 5rem;
-        }
-
-        .section-subtitle {
-            font-size: 0.85rem;
-            letter-spacing: 0.2em;
-            color: var(--color-accent);
-            font-weight: 500;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-        }
-
-        .section-title {
-            font-family: var(--font-serif);
-            font-size: 3.5rem;
-            font-weight: 500;
-            line-height: 1.3;
-            margin-bottom: 2rem;
-        }
-
-        .section-description {
-            font-size: 1.15rem;
-            line-height: 1.8;
-            color: var(--color-gray);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* Philosophy Section */
-        .philosophy-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .philosophy-text h3 {
-            font-family: var(--font-serif);
-            font-size: 2.5rem;
-            font-weight: 500;
-            margin-bottom: 2rem;
-            line-height: 1.3;
-        }
-
-        .philosophy-text p {
-            font-size: 1.1rem;
-            line-height: 1.9;
-            margin-bottom: 1.5rem;
-            color: rgba(255, 255, 255, 0.85);
-        }
-
-        .philosophy-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-
-        .stat-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2.5rem;
-            border: 1px solid rgba(201, 169, 97, 0.2);
-            transition: all 0.4s ease;
-        }
-
-        .stat-card:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: var(--color-accent);
-            transform: translateY(-5px);
-        }
-
-        .stat-number {
-            font-family: var(--font-serif);
-            font-size: 3.5rem;
-            font-weight: 600;
-            color: var(--color-accent);
-            margin-bottom: 1rem;
-        }
-
-        .stat-label {
-            font-size: 0.95rem;
-            letter-spacing: 0.05em;
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        /* Core Principles */
-        .principles-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 3rem;
-            margin-top: 5rem;
-        }
-
-        .principle-card {
-            background: var(--color-white);
-            padding: 3rem 2.5rem;
-            border: 1px solid var(--color-gray-light);
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .principle-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: var(--color-accent);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s ease;
-        }
-
-        .principle-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .principle-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-        }
-
-        .principle-number {
-            font-family: var(--font-serif);
-            font-size: 3rem;
-            font-weight: 300;
-            color: var(--color-accent);
-            margin-bottom: 1.5rem;
-            opacity: 0.3;
-        }
-
-        .principle-title {
-            font-family: var(--font-serif);
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: var(--color-primary);
-        }
-
-        .principle-description {
-            font-size: 1rem;
-            line-height: 1.8;
-            color: var(--color-gray);
-        }
-
-        /* Legacy Section */
-        .legacy-content {
-            max-width: 900px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .legacy-quote {
-            font-family: var(--font-serif);
-            font-size: 2.5rem;
-            font-weight: 300;
-            line-height: 1.6;
-            margin: 3rem 0;
-            font-style: italic;
-            position: relative;
-        }
-
-        .legacy-quote::before {
-            content: '"';
-            font-size: 8rem;
-            position: absolute;
-            top: -3rem;
-            left: -2rem;
-            color: rgba(201, 169, 97, 0.2);
-            font-family: var(--font-serif);
-        }
-
-        /* Process Section */
-        .process-timeline {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0;
-            margin-top: 5rem;
-            position: relative;
-        }
-
-        .process-timeline::before {
-            content: '';
-            position: absolute;
-            top: 50px;
-            left: 12.5%;
-            right: 12.5%;
-            height: 2px;
-            background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent) 100%);
-        }
-
-        .process-step {
-            text-align: center;
-            position: relative;
-            padding: 3rem 2rem;
-        }
-
-        .process-icon {
-            width: 100px;
-            height: 100px;
-            background: var(--color-white);
-            border: 3px solid var(--color-accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 2rem;
-            font-family: var(--font-serif);
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: var(--color-accent);
-            position: relative;
-            z-index: 2;
-            transition: all 0.4s ease;
-        }
-
-        .process-step:hover .process-icon {
-            background: var(--color-accent);
-            color: var(--color-primary);
-            transform: scale(1.1);
-        }
-
-        .process-title {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .process-description {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: var(--color-gray);
-        }
-
-        /* Ideal Client Section */
-        .client-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin-top: 4rem;
-        }
-
-        .client-card {
-            background: rgba(10, 22, 40, 0.5);
-            padding: 2.5rem;
-            border: 1px solid rgba(201, 169, 97, 0.3);
-            transition: all 0.4s ease;
-        }
-
-        .client-card:hover {
-            background: rgba(10, 22, 40, 0.7);
-            border-color: var(--color-accent);
-            transform: translateX(10px);
-        }
-
-        .client-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--color-accent);
-            margin-bottom: 1rem;
-        }
-
-        .client-card p {
-            font-size: 1rem;
-            line-height: 1.7;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        /* CTA Section */
-        .cta-section {
-            text-align: center;
-        }
-
-        .cta-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .cta-title {
-            font-family: var(--font-serif);
-            font-size: 4rem;
-            font-weight: 500;
-            margin-bottom: 2rem;
-            line-height: 1.2;
-        }
-
-        .cta-description {
-            font-size: 1.3rem;
-            margin-bottom: 3rem;
-            line-height: 1.7;
-        }
-
-        /* Contact Form */
-        .contact-form {
-            max-width: 600px;
-            margin: 3rem auto 0;
-            background: rgba(10, 22, 40, 0.3);
-            padding: 3rem;
-            border: 1px solid rgba(201, 169, 97, 0.2);
-        }
-
-        .form-group {
-            margin-bottom: 2rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            letter-spacing: 0.05em;
-            color: var(--color-primary);
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            border: 1px solid rgba(10, 22, 40, 0.2);
-            background: var(--color-white);
-            font-family: var(--font-sans);
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--color-accent);
-        }
-
-        .form-group textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .form-submit {
-            width: 100%;
-            background: var(--color-primary) !important;
-            color: var(--color-white) !important;
-        }
-
-        .form-submit:hover {
-            background: var(--color-secondary) !important;
-            color: var(--color-white) !important;
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--color-primary);
-            color: var(--color-white);
-            padding: 4rem 5% 2rem;
-            text-align: center;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer-logo {
-            font-family: var(--font-serif);
-            font-size: 2rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--color-accent);
-        }
-
-        .footer-tagline {
-            font-size: 0.9rem;
-            letter-spacing: 0.1em;
-            margin-bottom: 2rem;
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--color-accent);
-        }
-
-        .footer-copyright {
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.4);
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .hero-title {
-                font-size: 4rem;
-            }
-
-            .principles-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .philosophy-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .process-timeline {
-                grid-template-columns: 1fr;
-            }
-
-            .process-timeline::before {
-                display: none;
-            }
-
-            .client-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav {
-                padding: 1rem 5%;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero-title {
-                font-size: 3rem;
-            }
-
-            .hero-description {
-                font-size: 1.1rem;
-            }
-
-            .hero-cta {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .section {
-                padding: 5rem 5%;
-            }
-
-            .section-title {
-                font-size: 2.5rem;
-            }
-
-            .cta-title {
-                font-size: 2.5rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barca Global — App Publisher</title>
+<meta name="description" content="Barca Global is an independent app publisher. We design, build, publish and own consumer apps for iPhone, including Rishi and Nest.">
+<meta property="og:title" content="Barca Global — an independent app studio">
+<meta property="og:description" content="We design, build and own consumer apps for iPhone. Rishi for love and timing. Nest for staying close to your parents.">
+<meta name="theme-color" content="#F8F7F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1628; --navy-2:#1B2D45; --gold:#C9A961; --gold-2:#A88A45; --gold-soft:#E5D4A6;
+  --paper:#F8F7F4; --paper-2:#F1EEE7; --line:#E3DFD5; --ink:#0A1628; --muted:#5E6573;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Montserrat',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:light}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--gold-2)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--gold-2)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+nav.scrolled{background:rgba(248,247,244,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.22em;text-decoration:none}
+.logo span{color:var(--gold-2)}
+.nav-links{display:flex;gap:36px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.nav-links a{text-decoration:none;opacity:.75;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(10,22,40,.5)}
+.btn-line{border:1px solid var(--navy);color:var(--navy)}
+.btn-line:hover{background:var(--navy);color:#fff}
+.nav-links .btn{padding:11px 20px;opacity:1}
+
+/* hero */
+.hero{padding:170px 0 110px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-220px;top:-160px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,97,.20),rgba(201,169,97,0) 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,88px);margin:22px 0 28px}
+.hero p.lede{font-size:18px;color:var(--muted);max-width:520px;font-weight:300}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.phones{position:relative;height:600px}
+.phone{position:absolute;width:268px;border-radius:44px;padding:10px;background:#0b0f18;box-shadow:0 40px 80px -30px rgba(10,22,40,.55),0 0 0 1px rgba(10,22,40,.08);transition:transform 1.2s var(--ease)}
+.phone .screen{border-radius:35px;overflow:hidden;height:560px;position:relative}
+.phone .screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone.p1{left:6%;top:30px;transform:rotate(-5deg)}
+.phone.p2{right:4%;top:0;transform:rotate(4deg);background:#e9e4da}
+.phones.in .p1{transform:rotate(-7deg) translateY(-6px)}
+.phones.in .p2{transform:rotate(6deg) translateY(6px)}
+
+/* nest mock (rebuilt from the app's Today screen) */
+.nm{background:#F7F3EE;height:100%;padding:26px 18px;font-family:var(--sans);color:#1d1a17}
+.nm-top{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px}
+.nm-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#FF6A3D,#FFA23A)}
+.nm-eb{margin-top:22px;font-size:9px;letter-spacing:.16em;font-weight:700;color:#F05A3A}
+.nm-h{font-size:23px;font-weight:700;line-height:1.1;margin-top:6px;letter-spacing:-.02em}
+.nm-card{margin-top:16px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 24px -14px rgba(0,0,0,.25)}
+.nm-row{display:flex;gap:12px;align-items:center}
+.nm-ring{width:58px;height:58px;border-radius:50%;background:conic-gradient(#3DBE84 0 80%,#EEE8E0 80% 100%);display:grid;place-items:center;flex:none}
+.nm-ring b{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#2EA56F;font-size:17px}
+.nm-k{font-size:8px;letter-spacing:.14em;color:#9b948b;font-weight:700}
+.nm-v{color:#2EA56F;font-weight:700;font-size:14px}
+.nm-s{font-size:10px;color:#7d766d}
+.nm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nm-chips span{font-size:9.5px;background:#F1ECE5;border-radius:99px;padding:5px 9px;font-weight:600;color:#5e5750}
+.nm-quote{margin-top:14px;background:#FFF1EC;border-radius:16px;padding:14px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.25}
+.nm-quote small{display:block;font-family:var(--sans);font-style:normal;font-size:9.5px;color:#8a837a;margin-top:6px;font-weight:600}
+.nm-btns{display:flex;gap:8px;margin-top:14px}
+.nm-btns span{flex:1;text-align:center;border-radius:99px;padding:10px 0;font-size:11px;font-weight:700}
+.nm-btns .a{background:linear-gradient(90deg,#FF6A3D,#FFA23A);color:#fff}
+.nm-btns .b{background:#fff;border:1px solid #ece6de}
+
+.nm-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FF6A3D,#FFA23A);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.nm-li{margin-top:8px;padding:12px 14px;display:grid;gap:3px;border-radius:14px}
+.nm-li b{font-size:11.5px}.nm-li span{font-size:10.5px;color:#6f685f}.nm-li i{color:#aaa39a;font-style:normal}
+.nm-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.nm-stats div{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px -16px rgba(0,0,0,.25)}
+.nm-stats b{display:block;font-size:20px}.nm-stats span{font-size:9.5px;font-weight:600;color:#6f685f}
+/* sections */
+section{padding:120px 0}
+.sec-head{max-width:680px;margin-bottom:70px}
+.sec-head h2{font-size:clamp(38px,4.6vw,60px);margin-top:18px}
+.sec-head p{color:var(--muted);font-size:17px;margin-top:20px;font-weight:300}
+.rule{height:1px;background:var(--line);border:0}
+
+/* app rows */
+.apps{background:var(--paper)}
+.app{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;margin-bottom:36px;border:1px solid var(--line);background:#fff}
+.app-copy{padding:64px 60px;display:flex;flex-direction:column;justify-content:center}
+.app-id{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.app-id img{width:64px;height:64px;border-radius:15px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.app-id .nm2{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1}
+.app-id .cat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:500}
+.app h3{font-size:clamp(30px,3.2vw,42px);margin-bottom:18px}
+.app p{color:var(--muted);font-weight:300;font-size:16px}
+.feats{list-style:none;margin:28px 0 36px;display:grid;gap:14px}
+.feats li{display:flex;gap:14px;font-size:14.5px;line-height:1.55}
+.feats li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;transform:rotate(45deg);background:var(--gold)}
+.app-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.store{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:12px;padding:9px 18px 9px 14px;text-decoration:none;transition:transform .25s var(--ease)}
+.store:hover{transform:translateY(-2px)}
+.store svg{width:24px;height:24px;fill:#fff}
+.store small{display:block;font-size:9.5px;letter-spacing:.02em;line-height:1.1}
+.store b{display:block;font-size:17px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.site-link{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.75}
+.site-link:hover{opacity:1}
+.app-visual{position:relative;display:grid;place-items:center;padding:60px 30px;min-height:620px;overflow:hidden}
+.app-visual .phone{position:relative;left:auto;right:auto;top:auto;transform:none}
+.rishi .app-visual{background:radial-gradient(120% 80% at 70% 10%,#24365a 0%,#0e1a30 55%,#0A1628 100%)}
+.rishi .app-visual::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 70% 18%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 35% 80%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 12% 65%,#fff4 50%,transparent 51%);pointer-events:none}
+.nest .app-visual{background:linear-gradient(160deg,#FBEFE6,#F3E7DA 60%,#EDE2D2)}
+.nest .app-visual .phone{background:#e9e4da}
+.app.flip .app-copy{order:2}
+
+/* studio pipeline */
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pipe-card{padding:38px 34px 42px;border-radius:22px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.pipe-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(10,22,40,.35)}
+.pipe-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft))}
+.pipe-card .tag{display:inline-block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold-2);border:1px solid var(--gold-soft);border-radius:99px;padding:5px 12px}
+.pipe-card h3{font-size:30px;margin:22px 0 12px}
+.pipe-card p{color:var(--muted);font-size:15px;font-weight:300}
+@media (max-width:980px){.pipe{grid-template-columns:1fr}}
+
+/* approach */
+.approach{background:var(--paper-2)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pillar{padding:40px 34px;background:var(--paper);border-radius:22px;border:1px solid var(--line)}
+.pillar .n{font-family:var(--serif);font-size:44px;color:var(--gold);line-height:1;font-style:italic}
+.pillar h3{font-size:27px;margin:22px 0 12px}
+.pillar p{color:var(--muted);font-size:15px;font-weight:300}
+
+/* company */
+.company-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:start}
+.company blockquote{font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.25;font-style:italic;margin-top:18px}
+.company .body{color:var(--muted);font-weight:300;font-size:16.5px;margin-top:28px;max-width:600px}
+.facts{border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts dt{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding-top:3px}
+.facts dd{text-align:right;font-weight:500}
+
+/* contact */
+.contact{background:var(--navy);color:#fff;text-align:center;border-radius:32px;margin:0 28px 28px;padding:110px 28px}
+.contact .eyebrow{color:var(--gold)}
+.contact h2{font-size:clamp(38px,5vw,64px);margin:20px auto 22px;max-width:780px}
+.contact h2 em{color:var(--gold-soft)}
+.contact p{color:#b9c0cc;max-width:560px;margin:0 auto 40px;font-weight:300}
+.contact .btn{background:var(--gold);color:var(--navy)}
+.contact .btn:hover{background:var(--gold-soft);transform:translateY(-2px)}
+footer{padding:36px 0 46px;font-size:12px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.phone{transition:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:980px){
+  .hero-grid,.app,.company-grid{grid-template-columns:1fr}
+  .app.flip .app-copy{order:0}
+  .pillars{grid-template-columns:1fr}
+  .phones{height:540px;max-width:520px;margin:0 auto;width:100%}
+  .app-visual{min-height:0}
+  .company-grid{gap:50px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .nav-links a:not(.btn){display:none}
+  .hero{padding:130px 0 70px}
+  section{padding:80px 0}
+  .sec-head{margin-bottom:44px}
+  .app-copy{padding:40px 24px}
+  .app-visual{padding:44px 16px}
+  .phone{width:230px;border-radius:38px}
+  .phone .screen{height:480px;border-radius:30px}
+  .phones{height:480px}
+  .phone.p1{left:0}
+  .phone.p2{right:0}
+  .contact{margin:0 12px 12px;padding:80px 20px;border-radius:24px}
+  .facts div{flex-direction:column;gap:4px}.facts dd{text-align:left}
+}
+@media (max-width:400px){.phone.p2{display:none}.phone.p1{left:50%;margin-left:-115px}}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="logo">BARCA GLOBAL</div>
-        <ul class="nav-links">
-            <li><a href="#philosophy">Philosophy</a></li>
-            <li><a href="#approach">Approach</a></li>
-            <li><a href="#process">Process</a></li>
-            <li><a href="#contact" class="cta-nav">Begin Conversation</a></li>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">BARCA <span>GLOBAL</span></a>
+    <div class="nav-links">
+      <a href="#apps">Apps</a>
+      <a href="#studio">In development</a>
+      <a href="#approach">Approach</a>
+      <a href="#company">Company</a>
+      <a class="btn btn-dark" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <div class="eyebrow">An independent app publisher</div>
+      <h1>Small apps for the <em>biggest parts</em> of life.</h1>
+      <p class="lede">Barca Global designs, builds, publishes and owns consumer apps for iPhone. Each one does a single job deeply: helping you understand your timing in love and life, or staying close to the parents who raised you.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#apps">See our apps</a>
+        <a class="btn btn-line" href="#contact">Partner with us</a>
+      </div>
+    </div>
+    <div class="phones rv" id="phones" aria-hidden="true">
+      <div class="phone p1"><div class="screen"><img src="img/rishi-today.jpg" alt=""></div></div>
+      <div class="phone p2"><div class="screen">
+        <div class="nm">
+          <div class="nm-top"><i class="nm-dot"></i>nest</div>
+          <div class="nm-eb">TODAY, FROM AMMA</div>
+          <div class="nm-h">Amma had a good day.</div>
+          <div class="nm-card">
+            <div class="nm-row">
+              <div class="nm-ring"><b>8</b></div>
+              <div><div class="nm-k">HOW SHE IS RIGHT NOW</div><div class="nm-v">Very upbeat today</div><div class="nm-s">Read from her own words today</div></div>
+            </div>
+            <div class="nm-chips"><span>Morning ✓ Evening ✓</span><span>Played your notes ✓</span></div>
+          </div>
+          <div class="nm-quote">“We laughed for an hour. A really good day.”<small>From her voice journal, 9:05 PM</small></div>
+          <div class="nm-btns"><span class="a">Send her a note</span><span class="b">Ring Amma</span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<section class="apps" id="apps">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Our apps</div>
+      <h2>Two apps. <em>Two of life's oldest worries.</em></h2>
+      <p>When will it happen for me? And is my mother okay today? We build for questions people have always carried, with the craft they deserve.</p>
+    </div>
+
+    <article class="app rishi rv">
+      <div class="app-copy">
+        <div class="app-id">
+          <img src="img/rishi-icon.png" alt="Rishi app icon" width="64" height="64">
+          <div><div class="nm2">Rishi</div><div class="cat">Vedic astrology · iPhone</div></div>
+        </div>
+        <h3>The personal astrologer, in your pocket.</h3>
+        <p>Rishi reads your real Vedic birth chart and tells you, in plain English, what's coming in love, work and timing. Not vague horoscopes for everyone born in March. Dated windows, written for you.</p>
+        <ul class="feats">
+          <li>Your chart calculated precisely from your birth date, time and place</li>
+          <li>Clear daily guidance with specific dates, not jargon</li>
+          <li>Ask anything and get an answer grounded in your own chart</li>
+          <li>Deep reports on love, career and the year ahead</li>
         </ul>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-subtitle">Strategic Partners in International Scale</div>
-            <h1 class="hero-title">
-                Where Growth Ceilings<br>Become <strong>Springboards</strong>
-            </h1>
-            <p class="hero-description">
-                We don't consult. We embed. As sweat equity partners aligned with your success, we transform plateaus into exponential growth for ambitious companies scaling beyond borders.
-            </p>
-            <div class="hero-cta">
-                <a href="#contact" class="btn btn-primary">Explore Partnership</a>
-                <a href="#philosophy" class="btn btn-secondary">Our Philosophy</a>
-            </div>
+        <div class="app-cta">
+          <a class="store" data-store="rishi" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="site-link" href="https://rishiapp.com" target="_blank" rel="noopener">rishiapp.com ↗</a>
         </div>
-    </section>
+      </div>
+      <div class="app-visual">
+        <div class="phone"><div class="screen"><img src="img/rishi-today.jpg" alt="Rishi's Today screen showing a dated piece of guidance under a crescent moon" loading="lazy"></div></div>
+      </div>
+    </article>
 
-    <!-- Philosophy Section -->
-    <section id="philosophy" class="section section-dark">
-        <div class="container">
-            <div class="philosophy-grid">
-                <div class="philosophy-text">
-                    <h3>Complex businesses demand strategic precision.</h3>
-                    <p>
-                        While others offer advice, we embed ourselves as true partners. Since 2022, Barca Global has redefined what it means to grow—from SaaS to ecommerce, subscription models to education platforms.
-                    </p>
-                    <p>
-                        We step in as sweat equity partners, align our success with yours, and create the momentum needed to reach the next level. Because when the market evolves, so must you.
-                    </p>
-                </div>
-                <div class="philosophy-stats">
-                    <div class="stat-card">
-                        <div class="stat-number">3×</div>
-                        <div class="stat-label">Average Revenue Multiple Achieved</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">$100M+</div>
-                        <div class="stat-label">in Portfolio Growth Since 2022</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">15+</div>
-                        <div class="stat-label">International Markets Entered</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label">Incentive Alignment Model</div>
-                    </div>
-                </div>
-            </div>
+    <article class="app nest flip rv">
+      <div class="app-copy">
+        <div class="app-id">
+          <img src="img/nest-icon.png" alt="Nest app icon" width="64" height="64">
+          <div><div class="nm2">Nest</div><div class="cat">Family care · iPhone</div></div>
         </div>
-    </section>
-
-    <!-- Core Principles -->
-    <section class="section section-light">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-subtitle">The Barca Difference</div>
-                <h2 class="section-title">Three Principles That Drive Results</h2>
-                <p class="section-description">
-                    We help founders and businesses move from "stuck" to "scaling" through strategic precision, operational excellence, and aligned partnerships.
-                </p>
-            </div>
-            <div class="principles-grid">
-                <div class="principle-card">
-                    <div class="principle-number">01</div>
-                    <h3 class="principle-title">Strategic Scale Expertise</h3>
-                    <p class="principle-description">
-                        We don't just understand growth—we've lived it. Our team brings decades of scaling experience across industries, helping founders identify blind spots and uncover hidden opportunities. We design strategies built for momentum, ensuring your business doesn't just grow, it multiplies.
-                    </p>
-                </div>
-                <div class="principle-card">
-                    <div class="principle-number">02</div>
-                    <h3 class="principle-title">Hands-On Optimization</h3>
-                    <p class="principle-description">
-                        Advice alone doesn't move the needle. We step inside your operations, refine what's slowing you down, and rebuild systems for efficiency. From marketing to customer journeys to internal processes, our optimization unlocks real performance—turning plateaus into steady upward climbs.
-                    </p>
-                </div>
-                <div class="principle-card">
-                    <div class="principle-number">03</div>
-                    <h3 class="principle-title">Aligned Growth Partnerships</h3>
-                    <p class="principle-description">
-                        Your wins are our wins. We invest sweat equity and, in select cases, capital—aligning our incentives with yours. This means we scale side by side, sharing both the risks and the rewards, committed to long-term, measurable growth together.
-                    </p>
-                </div>
-            </div>
+        <h3>Know your parents are okay, every single day.</h3>
+        <p>Nest gives an ageing parent a warm daily check-in from their family, and gives the family a calm daily read on how they're really doing. For everyone who lives far from home and worries quietly.</p>
+        <ul class="feats">
+          <li>Daily check-ins from the family, in voice notes and video messages</li>
+          <li>Medicine reminders the family sets up for them</li>
+          <li>A voice journal: a parent just talks, Nest keeps the day</li>
+          <li>A daily digest for the children that flags when it's time to call</li>
+        </ul>
+        <div class="app-cta">
+          <a class="store" data-store="nest" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
         </div>
-    </section>
+      </div>
+      <div class="app-visual">
+        <div class="phone" role="img" aria-label="Nest's parent profile showing medicines, a to-do list and monthly stats"><div class="screen">
+          <div class="nm">
+            <div class="nm-top"><i class="nm-dot"></i>nest</div>
+            <div class="nm-row" style="margin-top:20px"><div class="nm-av">A</div><div><div class="nm-h" style="margin:0">Amma</div><div class="nm-s" style="color:#2EA56F;font-weight:700">● Present today since 8:40 am</div></div></div>
+            <div class="nm-k" style="margin-top:20px">HER MEDICINES</div>
+            <div class="nm-card nm-li"><b>Morning · after breakfast</b><span>Amlodipine 5mg · Metformin 500mg</span></div>
+            <div class="nm-card nm-li"><b>Evening · 6:00 pm</b><span>Metformin 500mg · Calcium + D3</span></div>
+            <div class="nm-k" style="margin-top:18px">ON HER LIST</div>
+            <div class="nm-card nm-li"><span>○ Pay the electricity bill · <i>tomorrow</i></span><span>○ Dr. Rao · <i>Thursday 10:00 am</i></span><span><em style="color:#2EA56F;font-style:normal">✓</em> Collect the saree · <i>done</i></span></div>
+            <div class="nm-stats"><div><b style="color:#2EA56F">96%</b><span>Meds taken</span></div><div><b style="color:#F05A3A">23</b><span>Journal entries</span></div></div>
+          </div>
+        </div></div>
+      </div>
+    </article>
+  </div>
+</section>
 
-    <!-- Legacy Section -->
-    <section class="section section-accent">
-        <div class="container">
-            <div class="legacy-content">
-                <div class="section-subtitle" style="color: var(--color-primary);">The Barca Legacy</div>
-                <h2 class="section-title">Creating Paths Where Others See Walls</h2>
-                <div class="legacy-quote">
-                    In 2022, we took our name from history's boldest strategist—Hannibal Barca, who led armies through the Alps when others said it couldn't be done.
-                </div>
-                <p class="section-description" style="color: var(--color-primary);">
-                    That same spirit drives everything we do. When companies stall, we find the route forward. When founders hesitate, we execute. When competitors play safe, we look for the breakthrough. Our name is a reminder that scaling is not about following maps—it's about creating them.
-                </p>
-            </div>
-        </div>
-    </section>
+<section class="studio" id="studio">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">In development</div>
+      <h2>What we're <em>building next.</em></h2>
+      <p>The same rule applies to everything in the studio: one real problem, solved with more care than anyone else bothers to give it.</p>
+    </div>
+    <div class="pipe">
+      <div class="pipe-card rv"><div class="tag">In development</div><h3>Aunty Agony</h3><p>Tarot with a sharp tongue. Readings that roast you a little, then tell you the truth you needed.</p></div>
+      <div class="pipe-card rv"><div class="tag">In development</div><h3>Star Paws</h3><p>Astrology for your pet. Discover your dog or cat's sign, personality and how you two fit together.</p></div>
+      <div class="pipe-card rv"><div class="tag">In development</div><h3>A personal stylist</h3><p>Complete outfits built from the clothes already in your wardrobe, for every occasion on your calendar.</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Process Section -->
-    <section id="process" class="section section-light">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-subtitle">How We Work</div>
-                <h2 class="section-title">Scaling Isn't Guesswork. It's a System.</h2>
-                <p class="section-description">
-                    Our process is designed to diagnose, optimize, and accelerate your growth with precision and expertise.
-                </p>
-            </div>
-            <div class="process-timeline">
-                <div class="process-step">
-                    <div class="process-icon">01</div>
-                    <h3 class="process-title">Audit</h3>
-                    <p class="process-description">A confidential, full-scale assessment of your business, identifying gaps and opportunities.</p>
-                </div>
-                <div class="process-step">
-                    <div class="process-icon">02</div>
-                    <h3 class="process-title">Strategy</h3>
-                    <p class="process-description">Clear, actionable plans built from data and experience—designed for your unique market position.</p>
-                </div>
-                <div class="process-step">
-                    <div class="process-icon">03</div>
-                    <h3 class="process-title">Execution</h3>
-                    <p class="process-description">Hands-on support across marketing, operations, and growth—we work alongside your team.</p>
-                </div>
-                <div class="process-step">
-                    <div class="process-icon">04</div>
-                    <h3 class="process-title">Scale</h3>
-                    <p class="process-description">New revenue benchmarks, new markets, new growth—with aligned incentives every step of the way.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">How we build</div>
+      <h2>Fewer apps. <em>Made properly.</em></h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><div class="n">i.</div><h3>One job, done deeply</h3><p>Every app starts from one real human problem. If it can't be said in a sentence, we don't build it.</p></div>
+      <div class="pillar rv"><div class="n">ii.</div><h3>Built for iPhone first</h3><p>Native, fast and considered down to the last animation. We hold our work to the standard of the platform it lives on.</p></div>
+      <div class="pillar rv"><div class="n">iii.</div><h3>Owned for the long run</h3><p>We don't build to flip. Barca Global owns and operates every app it makes, and keeps improving it for the people who use it.</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Ideal Client Section -->
-    <section class="section section-dark">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-subtitle">Who We Work With</div>
-                <h2 class="section-title">Ambitious Founders Ready for Their Next Chapter</h2>
-                <p class="section-description" style="color: rgba(255, 255, 255, 0.7);">
-                    We partner with companies that have traction but need acceleration—businesses ready to break through their growth ceiling and scale internationally.
-                </p>
-            </div>
-            <div class="client-grid">
-                <div class="client-card">
-                    <h3>SaaS Platforms</h3>
-                    <p>Ready to multiply ARR and expand into new markets with strategic product-market fit optimization.</p>
-                </div>
-                <div class="client-card">
-                    <h3>Ecommerce Brands</h3>
-                    <p>Breaking through revenue plateaus with sophisticated customer acquisition and retention strategies.</p>
-                </div>
-                <div class="client-card">
-                    <h3>Subscription Models</h3>
-                    <p>Online education and membership ventures ready to scale retention, LTV, and global expansion.</p>
-                </div>
-                <div class="client-card">
-                    <h3>Growth-Stage SMBs</h3>
-                    <p>Companies at $3M-$10M revenue with proven models, ready for the systems to reach $25M+.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="company" id="company">
+  <div class="wrap company-grid">
+    <div class="rv">
+      <div class="eyebrow">The company</div>
+      <blockquote>Named for Hannibal Barca, who crossed the Alps when everyone said it couldn't be done.</blockquote>
+      <p class="body">Barca Global is the holding company behind a growing family of consumer apps. We take on the products others call too personal, too niche or too hard, and build them with care. Rishi and Nest are live. Three more are in development.</p>
+    </div>
+    <dl class="facts rv">
+      <div><dt>Entity</dt><dd>Barca Global LLC</dd></div>
+      <div><dt>What we do</dt><dd>Design, build &amp; publish iPhone apps</dd></div>
+      <div><dt>Portfolio</dt><dd>Rishi · Nest · 3 in development</dd></div>
+      <div><dt>Registered</dt><dd>Sheridan, Wyoming, USA</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <!-- CTA Section -->
-    <section id="contact" class="section section-accent cta-section">
-        <div class="container">
-            <div class="cta-content">
-                <h2 class="cta-title">Ready to Break Through the Next Level?</h2>
-                <p class="cta-description">
-                    The market won't wait. Neither should you. Let's discuss your growth strategy today.
-                </p>
-                
-                <form class="contact-form" action="https://formspree.io/f/maqyjkwz" method="POST">
-                    <div class="form-group">
-                        <label for="firstName">First Name</label>
-                        <input type="text" id="firstName" name="firstName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="lastName">Last Name</label>
-                        <input type="text" id="lastName" name="lastName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="company">Company</label>
-                        <input type="text" id="company" name="company" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="revenue">Current Annual Revenue</label>
-                        <input type="text" id="revenue" name="revenue" placeholder="e.g., $3M - $10M" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Tell Us About Your Growth Goals</label>
-                        <textarea id="message" name="message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary form-submit">Begin Confidential Conversation</button>
-                </form>
-            </div>
-        </div>
-    </section>
+<div class="contact rv" id="contact">
+  <div class="eyebrow">Work with us</div>
+  <h2>Partners, press and <em>people who build.</em></h2>
+  <p>If you have an app idea that deserves a publisher, want to partner on distribution, or want to write about our apps, we'd love to hear from you.</p>
+  <a class="btn" id="contact-btn" href="#">Get in touch</a>
+</div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-logo">BARCA GLOBAL</div>
-            <div class="footer-tagline">STRATEGIC PARTNERS IN INTERNATIONAL SCALE</div>
-            <div class="footer-links">
-                <a href="#philosophy">Philosophy</a>
-                <a href="#approach">Approach</a>
-                <a href="#process">Process</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <div class="footer-copyright">
-                © 2025 Barca Global. All rights reserved. | Strategic consulting for international growth.
-            </div>
-        </div>
-    </footer>
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr">2026</span> Barca Global LLC. All rights reserved.</span>
+    <span>30 N Gould St, Ste R, Sheridan, WY 82801, USA</span>
+  </div>
+</footer>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.principle-card, .client-card, .stat-card').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.6s ease';
-            observer.observe(el);
-        });
-    </script>
+<script>
+/* ---- fill these in: App Store links + contact email ---- */
+var CONFIG = {
+  appStore: { rishi: "", nest: "" },          // e.g. "https://apps.apple.com/app/id1234567890"
+  fallback: { rishi: "https://rishiapp.com", nest: "" },
+  email: ""                                   // e.g. "hello@barcaglobal.com"
+};
+(function(){
+  document.querySelectorAll('[data-store]').forEach(function(a){
+    var k=a.getAttribute('data-store'), url=CONFIG.appStore[k]||CONFIG.fallback[k];
+    if(url){a.href=url;a.target="_blank";a.rel="noopener";}
+    else{a.removeAttribute('href');a.style.cursor='default';a.setAttribute('aria-disabled','true');}
+  });
+  var c=document.getElementById('contact-btn');
+  if(CONFIG.email){c.href='mailto:'+CONFIG.email;}else{c.href='https://www.linkedin.com/company/barca-global';c.style.display='none';}
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var nav=document.getElementById('nav');
+  var onS=function(){nav.classList.toggle('scrolled',window.scrollY>10)};onS();
+  window.addEventListener('scroll',onS,{passive:true});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+  setTimeout(function(){var p=document.getElementById('phones');p&&p.classList.add('in')},400);
+})();
+</script>
 </body>
 </html>
-

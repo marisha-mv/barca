@@ -8,6 +8,8 @@
 <meta property="og:title" content="Barca Global">
 <meta property="og:description" content="We build apps for life's big questions, and keep them for good.">
 <meta name="theme-color" content="#0B0A0D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
@@ -322,7 +324,7 @@ footer a{text-decoration:none}
       </div>
       <div class="frow">
         <label for="cf-company"><span>Company <i>(optional)</i></span><input id="cf-company" name="company" autocomplete="organization" maxlength="160"></label>
-        <label for="cf-topic">What's it about?<select id="cf-topic" name="topic"><option>Partnership</option><option>An app for us to look at</option><option>Press</option><option>Something else</option></select></label>
+        <label for="cf-topic">What's it about?<select id="cf-topic" name="topic"><option>Partnership</option><option>An app for us to look at</option><option>Press</option><option>App support</option><option>Nest support</option><option>Rishi support</option><option>Privacy request</option><option>Something else</option></select></label>
       </div>
       <label for="cf-message">Message<textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input id="cf-website" name="website" tabindex="-1" autocomplete="off"></label>
@@ -332,8 +334,9 @@ footer a{text-decoration:none}
     <footer>
       <div><b>Barca Global LLC</b>30 N Gould St, Ste R<br>Sheridan, WY 82801, USA</div>
       <div class="foot-cols">
-        <div><b>Apps</b>Rishi<br>Nest</div>
+        <div><b>Apps</b><a href="https://rishiapp.com">Rishi</a><br><a href="/nest/support/">Nest</a></div>
         <div><b>Company</b><a href="#how">How we work</a><br><a href="#stack">Our stack</a></div>
+        <div><b>Help</b><a href="/support/">Support</a><br><a href="/privacy/">Privacy</a></div>
       </div>
       <div class="legal">© <span id="yr">2026</span> Barca Global LLC. Named for Hannibal Barca, who crossed the Alps when everyone said it couldn't be done.</div>
     </footer>
@@ -352,6 +355,8 @@ var CONFIG = {
     if(url){a.href=url;a.target='_blank';a.rel='noopener';}
     else{a.removeAttribute('href');a.classList.add('soon-store');a.querySelector('[data-l]').textContent='Coming soon to the';}
   });
+  var topicMap={support:'App support',nest:'Nest support',rishi:'Rishi support',privacy:'Privacy request',press:'Press'};
+  try{var tq=new URLSearchParams(location.search).get('topic'); if(tq&&topicMap[tq]) document.getElementById('cf-topic').value=topicMap[tq];}catch(e){}
   var form=document.getElementById('cform'), st=document.getElementById('cf-status'), btn=document.getElementById('cf-send');
   form.addEventListener('submit',function(ev){
     ev.preventDefault(); st.textContent='';

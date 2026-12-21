@@ -151,7 +151,23 @@ nav.light .pill{background:var(--ink);color:#fff}
 .close{background:var(--day);color:var(--ink);padding-block:140px 60px;text-align:center}
 .close h2{font-size:clamp(42px,7vw,96px);max-width:1000px;margin:0 auto}
 .close p{color:var(--mute);max-width:560px;margin:26px auto 40px;font-size:18px}
-.close .pill{background:var(--ink);color:#fff;font-size:15px;padding:15px 26px}
+.close .pill{background:var(--ink);color:#fff;font-size:15px;padding:15px 26px;border:0;cursor:pointer;font-family:var(--body)}
+.close .pill[disabled]{opacity:.5;cursor:wait}
+.cform{max-width:760px;margin:0 auto;text-align:left;display:grid;gap:16px;background:#F5F4F7;border-radius:28px;padding:34px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform label{display:grid;gap:7px;font-size:13px;font-weight:600;color:var(--ink)}
+.cform label i{font-style:normal;font-weight:400;color:var(--mute)}
+.cform input,.cform select,.cform textarea{font:400 16px/1.4 var(--body);color:var(--ink);background:#fff;border:1px solid #E1DEE7;border-radius:14px;padding:13px 15px;width:100%;transition:border-color .2s,box-shadow .2s}
+.cform textarea{resize:vertical;min-height:130px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:#7A4FD6;box-shadow:0 0 0 4px rgba(122,79,214,.14)}
+.cform .bad{border-color:#C8364B}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fend{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.close .fstatus{font-size:14px;color:#C8364B;margin:0;max-width:none;text-align:left}
+.csent{max-width:560px;margin:0 auto;background:#F1ECFF;border-radius:24px;padding:34px}
+.csent b{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:-.03em}
+.csent p{margin:10px 0 0!important}
+@media (max-width:560px){.frow{grid-template-columns:1fr}.cform{padding:22px;border-radius:22px}.fend .pill{width:100%;justify-content:center}}
 footer{border-top:1px solid #E6E4EA;margin-top:120px;padding-top:36px;display:grid;grid-template-columns:1fr auto;gap:30px;text-align:left;font-size:13px;color:var(--mute)}
 footer b{display:block;color:var(--ink);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
 footer a{text-decoration:none}
@@ -297,8 +313,21 @@ footer a{text-decoration:none}
 <section class="close" id="contact">
   <div class="wrap">
     <h2 class="rv">Building something people care about?</h2>
-    <p class="rv">We partner with founders whose apps deserve a long-term home, and with anyone who wants to help ours reach more people.</p>
-    <a class="pill rv" id="contact-btn" href="#">Get in touch</a>
+    <p class="rv">We partner with founders whose apps deserve a long-term home, and with anyone who wants to help ours reach more people. Tell us what you have in mind.</p>
+    <form class="cform rv" id="cform" novalidate>
+      <div class="frow">
+        <label for="cf-name">Your name<input id="cf-name" name="name" autocomplete="name" required maxlength="120"></label>
+        <label for="cf-email">Email<input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      </div>
+      <div class="frow">
+        <label for="cf-company"><span>Company <i>(optional)</i></span><input id="cf-company" name="company" autocomplete="organization" maxlength="160"></label>
+        <label for="cf-topic">What's it about?<select id="cf-topic" name="topic"><option>Partnership</option><option>An app for us to look at</option><option>Press</option><option>Something else</option></select></label>
+      </div>
+      <label for="cf-message">Message<textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input id="cf-website" name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="fend"><p class="fstatus" id="cf-status" role="status" aria-live="polite"></p><button class="pill" type="submit" id="cf-send">Send message</button></div>
+    </form>
+    <div class="csent" id="cf-done" hidden><b>Thanks, message received.</b><p>We read everything that comes in and will reply from a Barca Global address.</p></div>
     <footer>
       <div><b>Barca Global LLC</b>30 N Gould St, Ste R<br>Sheridan, WY 82801, USA</div>
       <div class="foot-cols">
@@ -311,19 +340,37 @@ footer a{text-decoration:none}
 </section>
 
 <script>
-/* ---- fill these in: App Store links + contact email ---- */
+/* ---- fill these in: App Store links ---- */
 var CONFIG = {
   appStore: { rishi: "", nest: "" },        // e.g. "https://apps.apple.com/app/id1234567890"
   fallback: { rishi: "https://rishiapp.com", nest: "" },
-  email: ""                                 // e.g. "partners@barcaglobal.com"
+  contactEndpoint: "https://barca-contact.fly.dev/contact"  // emails go to a private inbox; no address on this site
 };
 (function(){
   document.querySelectorAll('[data-store]').forEach(function(a){
     var k=a.getAttribute('data-store'), url=CONFIG.appStore[k]||CONFIG.fallback[k];
     if(url){a.href=url;a.target='_blank';a.rel='noopener';}else{a.style.display='none';}
   });
-  var c=document.getElementById('contact-btn');
-  if(CONFIG.email){c.href='mailto:'+CONFIG.email;}else{c.style.display='none';}
+  var form=document.getElementById('cform'), st=document.getElementById('cf-status'), btn=document.getElementById('cf-send');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault(); st.textContent='';
+    var f=function(id){return document.getElementById(id)};
+    var data={name:f('cf-name').value.trim(),email:f('cf-email').value.trim(),company:f('cf-company').value.trim(),topic:f('cf-topic').value,message:f('cf-message').value.trim(),website:f('cf-website').value};
+    var bad=[];
+    if(!data.name) bad.push('cf-name');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) bad.push('cf-email');
+    if(data.message.length<5) bad.push('cf-message');
+    ['cf-name','cf-email','cf-message'].forEach(function(id){f(id).classList.toggle('bad',bad.indexOf(id)>-1)});
+    if(bad.length){st.textContent='Please add your name, a valid email and a message.';f(bad[0]).focus();return;}
+    btn.disabled=true; btn.textContent='Sending…';
+    fetch(CONFIG.contactEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {ok:false}}).then(function(j){return {ok:r.ok&&j.ok,err:j.error}})})
+      .then(function(res){
+        if(res.ok){form.hidden=true;document.getElementById('cf-done').hidden=false;}
+        else{st.textContent=res.err||"That didn't send. Please try again in a moment.";btn.disabled=false;btn.textContent='Send message';}
+      })
+      .catch(function(){st.textContent="That didn't send. Check your connection and try again.";btn.disabled=false;btn.textContent='Send message';});
+  });
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
